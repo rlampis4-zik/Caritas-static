@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emporio Solidale · Caritas</title>
+<meta name="description" content="I prodotti disponibili nell'emporio solidale: alimenti, igiene e prima infanzia, ritirabili con i punti della tessera.">
+<meta name="theme-color" content="#EDEAE3">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;800&family=DM+Mono:wght@400;500&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --inchiostro:#1E1A17;
+  --inchiostro-70:rgba(30,26,23,.66);
+  --carta:#EDEAE3;
+  --scheda:#F7F5F0;
+  --rosso:#B7332A;
+  --verde:#45624E;
+  --kraft:#D9C9A8;
+  --linea:rgba(30,26,23,.16);
+
+  --display:"Big Shoulders Display",Impact,sans-serif;
+  --testo:"Karla",system-ui,sans-serif;
+  --dati:"DM Mono",ui-monospace,monospace;
+
+  --max:1120px;
+  --bordo:1px solid var(--linea);
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--carta);
+  color:var(--inchiostro);
+  font-family:var(--testo);
+  font-size:16px;
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--rosso);outline-offset:3px}
+
+.contenitore{max-width:var(--max);margin:0 auto;padding:0 20px}
+
+/* ---------- HEADER ---------- */
+.testata{
+  position:sticky;top:0;z-index:20;
+  background:var(--carta);
+  border-bottom:var(--bordo);
+}
+.testata-riga{
+  display:flex;align-items:center;gap:16px;
+  min-height:64px;
+}
+.marchio{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
+.marchio svg{width:34px;height:34px;flex:none}
+.marchio-nome{
+  font-family:var(--display);
+  font-weight:800;
+  font-size:26px;
+  letter-spacing:.02em;
+  text-transform:uppercase;
+  line-height:1;
+}
+.marchio-sotto{
+  display:block;
+  font-family:var(--dati);
+  font-size:10px;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--inchiostro-70);
+  margin-top:3px;
+}
+.menu{display:flex;gap:22px;align-items:center}
+.menu a{
+  text-decoration:none;
+  font-size:14px;
+  font-weight:500;
+  padding:6px 0;
+  border-bottom:2px solid transparent;
+}
+.menu a:hover{border-bottom-color:var(--rosso)}
+@media(max-width:720px){
+  .menu{display:none}
+}
+
+/* ---------- HERO ---------- */
+.apertura{padding:56px 0 44px;border-bottom:var(--bordo)}
+.occhiello{
+  font-family:var(--dati);
+  font-size:11px;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--rosso);
+  margin:0 0 18px;
+}
+.titolo{
+  font-family:var(--display);
+  font-weight:800;
+  text-transform:uppercase;
+  font-size:clamp(44px,10vw,88px);
+  line-height:.92;
+  letter-spacing:.005em;
+  margin:0 0 20px;
+  max-width:15ch;
+}
+.titolo em{font-style:normal;color:var(--rosso)}
+.sommario{
+  max-width:52ch;
+  font-size:17px;
+  color:var(--inchiostro-70);
+  margin:0 0 28px;
+}
+.azioni{display:flex;flex-wrap:wrap;gap:12px}
+.bottone{
+  display:inline-block;
+  text-decoration:none;
+  font-weight:700;
+  font-size:14px;
+  padding:12px 22px;
+  border:1px solid var(--inchiostro);
+  background:var(--inchiostro);
+  color:var(--carta);
+}
+.bottone:hover{background:var(--rosso);border-color:var(--rosso)}
+.bottone.chiaro{background:transparent;color:var(--inchiostro)}
+.bottone.chiaro:hover{background:var(--inchiostro);color:var(--carta)}
+
+/* ---------- FILTRI ---------- */
+.sezione{padding:44px 0}
+.intestazione-sezione{
+  display:flex;align-items:baseline;justify-content:space-between;
+  gap:16px;flex-wrap:wrap;margin-bottom:20px;
+}
+.titolo-sezione{
+  font-family:var(--display);
+  font-weight:700;
+  text-transform:uppercase;
+  font-size:32px;
+  letter-spacing:.02em;
+  margin:0;
+}
+.conteggio{font-family:var(--dati);font-size:12px;color:var(--inchiostro-70)}
+
+.filtri{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.filtro{
+  font-family:var(--dati);
+  font-size:12px;
+  text-transform:uppercase;
+  letter-spacing:.06em;
+  padding:8px 14px;
+  border:1px solid var(--linea);
+  background:transparent;
+  color:var(--inchiostro-70);
+  cursor:pointer;
+}
+.filtro:hover{border-color:var(--inchiostro)}
+.filtro[aria-pressed="true"]{
+  background:var(--inchiostro);
+  border-color:var(--inchiostro);
+  color:var(--carta);
+}
+
+/* ---------- SCAFFALE ---------- */
+.scaffale{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(230px,1fr));
+  gap:1px;
+  background:var(--linea);
+  border:var(--bordo);
+}
+.prodotto{
+  background:var(--scheda);
+  padding:22px 20px 24px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  min-height:230px;
+  transition:background .18s ease;
+}
+.prodotto:hover{background:#FFFDF8}
+.categoria{
+  font-family:var(--dati);
+  font-size:10px;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--inchiostro-70);
+}
+.nome-prodotto{
+  font-family:var(--display);
+  font-weight:700;
+  font-size:26px;
+  line-height:1.02;
+  text-transform:uppercase;
+  margin:0;
+}
+.descrizione{font-size:14px;color:var(--inchiostro-70);margin:0}
+.piede-prodotto{
+  margin-top:auto;
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:12px;
+  padding-top:14px;
+}
+.cartellino{
+  position:relative;
+  background:var(--kraft);
+  font-family:var(--dati);
+  font-weight:500;
+  font-size:15px;
+  padding:8px 14px 8px 26px;
+  transform:rotate(-2.5deg);
+  transform-origin:left bottom;
+  transition:transform .18s ease;
+  white-space:nowrap;
+}
+.cartellino::before{
+  content:"";
+  position:absolute;
+  left:9px;top:50%;
+  width:7px;height:7px;
+  margin-top:-3.5px;
+  border-radius:50%;
+  background:var(--scheda);
+  box-shadow:inset 0 0 0 1px rgba(30,26,23,.25);
+}
+.prodotto:hover .cartellino{transform:rotate(0deg)}
+.stato{
+  font-family:var(--dati);
+  font-size:11px;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  display:flex;align-items:center;gap:6px;
+  padding-bottom:6px;
+}
+.stato::before{
+  content:"";width:7px;height:7px;border-radius:50%;
+  background:var(--verde);
+}
+.prodotto.esaurito{background:#F1EEE7}
+.prodotto.esaurito .nome-prodotto,
+.prodotto.esaurito .cartellino{opacity:.5}
+.prodotto.esaurito .stato{color:var(--rosso)}
+.prodotto.esaurito .stato::before{background:var(--rosso)}
+
+.vuoto{
+  grid-column:1/-1;
+  background:var(--scheda);
+  padding:48px 20px;
+  text-align:center;
+  font-family:var(--dati);
+  font-size:13px;
+  color:var(--inchiostro-70);
+}
+
+/* ---------- COME FUNZIONA ---------- */
+.passi{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:28px;
+}
+.passo h3{
+  font-family:var(--display);
+  font-weight:700;
+  text-transform:uppercase;
+  font-size:20px;
+  margin:0 0 8px;
+  padding-top:12px;
+  border-top:2px solid var(--rosso);
+}
+.passo p{margin:0;font-size:15px;color:var(--inchiostro-70)}
+
+/* ---------- FOOTER ---------- */
+.chiusura{
+  background:var(--inchiostro);
+  color:var(--carta);
+  padding:52px 0 24px;
+  margin-top:24px;
+}
+.colonne{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:32px;
+  padding-bottom:36px;
+  border-bottom:1px solid rgba(237,234,227,.2);
+}
+.colonne h4{
+  font-family:var(--dati);
+  font-size:11px;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:rgba(237,234,227,.6);
+  margin:0 0 12px;
+  font-weight:400;
+}
+.colonne p,.colonne li{font-size:15px;margin:0 0 6px;color:rgba(237,234,227,.9)}
+.colonne ul{list-style:none;padding:0;margin:0}
+.colonne a{text-decoration:none;border-bottom:1px solid rgba(237,234,227,.35)}
+.colonne a:hover{border-bottom-color:var(--carta)}
+.orari{font-family:var(--dati);font-size:14px}
+.coda{
+  display:flex;flex-wrap:wrap;gap:12px;
+  justify-content:space-between;
+  padding-top:20px;
+  font-size:12px;
+  color:rgba(237,234,227,.55);
+}
+
+@media(prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+
+<body>
+
+<!-- ========== HEADER ========== -->
+<header class="testata">
+  <div class="contenitore testata-riga">
+    <a class="marchio" href="#">
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="20" fill="#B7332A"/>
+        <path d="M17 9h6v8h8v6h-8v8h-6v-8H9v-6h8z" fill="#EDEAE3"/>
+      </svg>
+      <span>
+        <span class="marchio-nome">Caritas</span>
+        <span class="marchio-sotto">Emporio Solidale</span>
+      </span>
+    </a>
+    <nav class="menu" aria-label="Principale">
+      <a href="#prodotti">Prodotti</a>
+      <a href="#funzionamento">Come funziona</a>
+      <a href="#contatti">Contatti</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- ========== APERTURA ========== -->
+  <section class="apertura">
+    <div class="contenitore">
+      <p class="occhiello">Aggiornato ogni lunedì</p>
+      <h1 class="titolo">Qui la spesa si paga in <em>punti</em></h1>
+      <p class="sommario">
+        L'emporio è un negozio a tutti gli effetti: si sceglie dagli scaffali, si mette
+        nel carrello, si passa alla cassa. Cambia solo la moneta. Ogni famiglia riceve
+        una tessera a punti e li usa per i prodotti di cui ha bisogno.
+      </p>
+      <div class="azioni">
+        <a class="bottone" href="#prodotti">Vedi i prodotti</a>
+        <a class="bottone chiaro" href="#funzionamento">Come ottenere la tessera</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== PRODOTTI ========== -->
+  <section class="sezione" id="prodotti">
+    <div class="contenitore">
+      <div class="intestazione-sezione">
+        <h2 class="titolo-sezione">Sugli scaffali</h2>
+        <span class="conteggio" id="conteggio"></span>
+      </div>
+
+      <div class="filtri" id="filtri" role="group" aria-label="Filtra per reparto"></div>
+
+      <div class="scaffale" id="scaffale"></div>
+    </div>
+  </section>
+
+  <!-- ========== COME FUNZIONA ========== -->
+  <section class="sezione" id="funzionamento" style="border-top:1px solid var(--linea)">
+    <div class="contenitore">
+      <div class="intestazione-sezione">
+        <h2 class="titolo-sezione">Come funziona</h2>
+      </div>
+      <div class="passi">
+        <div class="passo">
+          <h3>Il colloquio</h3>
+          <p>Si parte dal centro d'ascolto: un incontro per capire la situazione della famiglia e quali servizi possono essere utili.</p>
+        </div>
+        <div class="passo">
+          <h3>La tessera</h3>
+          <p>Viene rilasciata una tessera con un budget mensile di punti, calcolato sul numero di componenti del nucleo.</p>
+        </div>
+        <div class="passo">
+          <h3>La spesa</h3>
+          <p>Si entra negli orari di apertura, si sceglie liberamente e alla cassa si scalano i punti. Nessun pacco già confezionato.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ========== FOOTER ========== -->
+<footer class="chiusura" id="contatti">
+  <div class="contenitore">
+    <div class="colonne">
+      <div>
+        <h4>Dove siamo</h4>
+        <p>Via da compilare, 00<br>00000 Città (PR)</p>
+      </div>
+      <div>
+        <h4>Orari di apertura</h4>
+        <p class="orari">Mar — Gio &nbsp; 9:00 / 12:30<br>Ven &nbsp; 15:00 / 18:00</p>
+      </div>
+      <div>
+        <h4>Contatti</h4>
+        <ul>
+          <li><a href="tel:+390000000000">+39 000 000 0000</a></li>
+          <li><a href="mailto:emporio@esempio.it">emporio@esempio.it</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Dare una mano</h4>
+        <ul>
+          <li><a href="#">Diventa volontario</a></li>
+          <li><a href="#">Dona prodotti</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="coda">
+      <span>© <span id="anno"></span> Caritas · Emporio Solidale</span>
+      <span>Disponibilità aggiornata settimanalmente</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* =========================================================
+   PRODOTTI — modifica solo questo elenco
+   punti: costo in punti · disponibile: true/false
+   ========================================================= */
+const PRODOTTI = [
+  { nome:"Pasta di semola",     categoria:"Alimentari",     descrizione:"Formati corti e lunghi, confezione da 500 g.", punti:2,  disponibile:true },
+  { nome:"Passata di pomodoro", categoria:"Alimentari",     descrizione:"Bottiglia da 700 g.",                          punti:2,  disponibile:true },
+  { nome:"Riso",                categoria:"Alimentari",     descrizione:"Confezione da 1 kg.",                          punti:3,  disponibile:true },
+  { nome:"Olio di oliva",       categoria:"Alimentari",     descrizione:"Bottiglia da 1 litro.",                        punti:8,  disponibile:false },
+  { nome:"Tonno in scatola",    categoria:"Alimentari",     descrizione:"Confezione da 3 lattine.",                     punti:4,  disponibile:true },
+  { nome:"Latte a lunga conservazione", categoria:"Alimentari", descrizione:"Confezione da 6 brick da 1 litro.",        punti:5,  disponibile:true },
+  { nome:"Detersivo per piatti",categoria:"Casa e igiene",  descrizione:"Flacone da 1 litro.",                          punti:3,  disponibile:true },
+  { nome:"Sapone per bucato",   categoria:"Casa e igiene",  descrizione:"Fustino da 3 kg.",                             punti:6,  disponibile:true },
+  { nome:"Dentifricio",         categoria:"Casa e igiene",  descrizione:"Tubetto da 75 ml.",                            punti:2,  disponibile:true },
+  { nome:"Pannolini",           categoria:"Prima infanzia", descrizione:"Taglie 3, 4 e 5. Un pacco a settimana.",       punti:7,  disponibile:true },
+  { nome:"Omogeneizzati",       categoria:"Prima infanzia", descrizione:"Confezione da 2 vasetti, frutta o carne.",     punti:2,  disponibile:false },
+  { nome:"Quaderni e penne",    categoria:"Scuola",         descrizione:"Kit base per la scuola primaria.",             punti:4,  disponibile:true }
+];
+
+const scaffale  = document.getElementById("scaffale");
+const filtri    = document.getElementById("filtri");
+const conteggio = document.getElementById("conteggio");
+const reparti   = ["Tutti", ...new Set(PRODOTTI.map(p => p.categoria))];
+let repartoAttivo = "Tutti";
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function disegnaFiltri(){
+  filtri.innerHTML = reparti.map(r =>
+    `<button class="filtro" type="button" data-reparto="${esc(r)}" aria-pressed="${r===repartoAttivo}">${esc(r)}</button>`
+  ).join("");
+}
+
+function disegnaProdotti(){
+  const elenco = repartoAttivo === "Tutti"
+    ? PRODOTTI
+    : PRODOTTI.filter(p => p.categoria === repartoAttivo);
+
+  conteggio.textContent = `${elenco.length} prodotti · ${elenco.filter(p=>p.disponibile).length} disponibili`;
+
+  if(!elenco.length){
+    scaffale.innerHTML = `<p class="vuoto">Nessun prodotto in questo reparto.</p>`;
+    return;
+  }
+
+  scaffale.innerHTML = elenco.map(p => `
+    <article class="prodotto${p.disponibile ? "" : " esaurito"}">
+      <p class="categoria">${esc(p.categoria)}</p>
+      <h3 class="nome-prodotto">${esc(p.nome)}</h3>
+      <p class="descrizione">${esc(p.descrizione)}</p>
+      <div class="piede-prodotto">
+        <span class="cartellino">${p.punti} ${p.punti === 1 ? "punto" : "punti"}</span>
+        <span class="stato">${p.disponibile ? "In magazzino" : "Esaurito"}</span>
+      </div>
+    </article>
+  `).join("");
+}
+
+filtri.addEventListener("click", e => {
+  const b = e.target.closest(".filtro");
+  if(!b) return;
+  repartoAttivo = b.dataset.reparto;
+  disegnaFiltri();
+  disegnaProdotti();
+});
+
+document.getElementById("anno").textContent = new Date().getFullYear();
+disegnaFiltri();
+disegnaProdotti();
+</script>
+
+</body>
+</html>

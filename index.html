@@ -40,6 +40,7 @@ body{
   font-size:16px;
   line-height:1.55;
   -webkit-font-smoothing:antialiased;
+  padding-bottom:96px; /* spazio per il carrello */
 }
 img{max-width:100%;display:block}
 a{color:inherit}
@@ -48,269 +49,175 @@ a{color:inherit}
 .contenitore{max-width:var(--max);margin:0 auto;padding:0 20px}
 
 /* ---------- HEADER ---------- */
-.testata{
-  position:sticky;top:0;z-index:20;
-  background:var(--carta);
-  border-bottom:var(--bordo);
-}
-.testata-riga{
-  display:flex;align-items:center;gap:16px;
-  min-height:64px;
-}
+.testata{position:sticky;top:0;z-index:20;background:var(--carta);border-bottom:var(--bordo)}
+.testata-riga{display:flex;align-items:center;gap:16px;min-height:64px}
 .marchio{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
 .marchio svg{width:34px;height:34px;flex:none}
-.marchio-nome{
-  font-family:var(--display);
-  font-weight:800;
-  font-size:26px;
-  letter-spacing:.02em;
-  text-transform:uppercase;
-  line-height:1;
-}
-.marchio-sotto{
-  display:block;
-  font-family:var(--dati);
-  font-size:10px;
-  letter-spacing:.16em;
-  text-transform:uppercase;
-  color:var(--inchiostro-70);
-  margin-top:3px;
-}
+.marchio-nome{font-family:var(--display);font-weight:800;font-size:26px;letter-spacing:.02em;text-transform:uppercase;line-height:1}
+.marchio-sotto{display:block;font-family:var(--dati);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--inchiostro-70);margin-top:3px}
 .menu{display:flex;gap:22px;align-items:center}
-.menu a{
-  text-decoration:none;
-  font-size:14px;
-  font-weight:500;
-  padding:6px 0;
-  border-bottom:2px solid transparent;
-}
+.menu a{text-decoration:none;font-size:14px;font-weight:500;padding:6px 0;border-bottom:2px solid transparent}
 .menu a:hover{border-bottom-color:var(--rosso)}
-@media(max-width:720px){
-  .menu{display:none}
-}
+@media(max-width:720px){.menu{display:none}}
 
-/* ---------- HERO ---------- */
+/* ---------- APERTURA ---------- */
 .apertura{padding:56px 0 44px;border-bottom:var(--bordo)}
-.occhiello{
-  font-family:var(--dati);
-  font-size:11px;
-  letter-spacing:.18em;
-  text-transform:uppercase;
-  color:var(--rosso);
-  margin:0 0 18px;
-}
-.titolo{
-  font-family:var(--display);
-  font-weight:800;
-  text-transform:uppercase;
-  font-size:clamp(44px,10vw,88px);
-  line-height:.92;
-  letter-spacing:.005em;
-  margin:0 0 20px;
-  max-width:15ch;
-}
+.occhiello{font-family:var(--dati);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--rosso);margin:0 0 18px}
+.titolo{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:clamp(44px,10vw,88px);line-height:.92;margin:0 0 20px;max-width:15ch}
 .titolo em{font-style:normal;color:var(--rosso)}
-.sommario{
-  max-width:52ch;
-  font-size:17px;
-  color:var(--inchiostro-70);
-  margin:0 0 28px;
-}
+.sommario{max-width:52ch;font-size:17px;color:var(--inchiostro-70);margin:0 0 28px}
 .azioni{display:flex;flex-wrap:wrap;gap:12px}
-.bottone{
-  display:inline-block;
-  text-decoration:none;
-  font-weight:700;
-  font-size:14px;
-  padding:12px 22px;
-  border:1px solid var(--inchiostro);
-  background:var(--inchiostro);
-  color:var(--carta);
-}
+.bottone{display:inline-block;text-decoration:none;font-weight:700;font-size:14px;padding:12px 22px;border:1px solid var(--inchiostro);background:var(--inchiostro);color:var(--carta)}
 .bottone:hover{background:var(--rosso);border-color:var(--rosso)}
 .bottone.chiaro{background:transparent;color:var(--inchiostro)}
 .bottone.chiaro:hover{background:var(--inchiostro);color:var(--carta)}
 
-/* ---------- FILTRI ---------- */
+/* ---------- SEZIONI ---------- */
 .sezione{padding:44px 0}
-.intestazione-sezione{
-  display:flex;align-items:baseline;justify-content:space-between;
-  gap:16px;flex-wrap:wrap;margin-bottom:20px;
-}
-.titolo-sezione{
-  font-family:var(--display);
-  font-weight:700;
-  text-transform:uppercase;
-  font-size:32px;
-  letter-spacing:.02em;
-  margin:0;
-}
+.intestazione-sezione{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.titolo-sezione{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:32px;letter-spacing:.02em;margin:0}
 .conteggio{font-family:var(--dati);font-size:12px;color:var(--inchiostro-70)}
 
 .filtri{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
-.filtro{
-  font-family:var(--dati);
-  font-size:12px;
-  text-transform:uppercase;
-  letter-spacing:.06em;
-  padding:8px 14px;
-  border:1px solid var(--linea);
-  background:transparent;
-  color:var(--inchiostro-70);
-  cursor:pointer;
-}
+.filtro{font-family:var(--dati);font-size:12px;text-transform:uppercase;letter-spacing:.06em;padding:8px 14px;border:1px solid var(--linea);background:transparent;color:var(--inchiostro-70);cursor:pointer}
 .filtro:hover{border-color:var(--inchiostro)}
-.filtro[aria-pressed="true"]{
-  background:var(--inchiostro);
-  border-color:var(--inchiostro);
-  color:var(--carta);
-}
+.filtro[aria-pressed="true"]{background:var(--inchiostro);border-color:var(--inchiostro);color:var(--carta)}
 
 /* ---------- SCAFFALE ---------- */
-.scaffale{
-  display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(230px,1fr));
-  gap:1px;
-  background:var(--linea);
-  border:var(--bordo);
-}
-.prodotto{
-  background:var(--scheda);
-  padding:22px 20px 24px;
-  display:flex;
-  flex-direction:column;
-  gap:10px;
-  min-height:230px;
-  transition:background .18s ease;
-}
+.scaffale{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1px;background:var(--linea);border:var(--bordo)}
+.prodotto{background:var(--scheda);padding:22px 20px 20px;display:flex;flex-direction:column;gap:10px;min-height:250px;transition:background .18s ease}
 .prodotto:hover{background:#FFFDF8}
-.categoria{
-  font-family:var(--dati);
-  font-size:10px;
-  letter-spacing:.16em;
-  text-transform:uppercase;
-  color:var(--inchiostro-70);
-}
-.nome-prodotto{
-  font-family:var(--display);
-  font-weight:700;
-  font-size:26px;
-  line-height:1.02;
-  text-transform:uppercase;
-  margin:0;
-}
+.prodotto.nel-carrello{background:#FFFDF8;box-shadow:inset 3px 0 0 var(--verde)}
+.categoria{font-family:var(--dati);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--inchiostro-70)}
+.nome-prodotto{font-family:var(--display);font-weight:700;font-size:26px;line-height:1.02;text-transform:uppercase;margin:0}
 .descrizione{font-size:14px;color:var(--inchiostro-70);margin:0}
-.piede-prodotto{
-  margin-top:auto;
-  display:flex;
-  align-items:flex-end;
-  justify-content:space-between;
-  gap:12px;
-  padding-top:14px;
-}
-.cartellino{
-  position:relative;
-  background:var(--kraft);
-  font-family:var(--dati);
-  font-weight:500;
-  font-size:15px;
-  padding:8px 14px 8px 26px;
-  transform:rotate(-2.5deg);
-  transform-origin:left bottom;
-  transition:transform .18s ease;
-  white-space:nowrap;
-}
-.cartellino::before{
-  content:"";
-  position:absolute;
-  left:9px;top:50%;
-  width:7px;height:7px;
-  margin-top:-3.5px;
-  border-radius:50%;
-  background:var(--scheda);
-  box-shadow:inset 0 0 0 1px rgba(30,26,23,.25);
-}
+
+.riga-prezzo{margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding-top:14px}
+.cartellino{position:relative;background:var(--kraft);font-family:var(--dati);font-weight:500;font-size:15px;padding:8px 14px 8px 26px;transform:rotate(-2.5deg);transform-origin:left bottom;transition:transform .18s ease;white-space:nowrap}
+.cartellino::before{content:"";position:absolute;left:9px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:var(--scheda);box-shadow:inset 0 0 0 1px rgba(30,26,23,.25)}
 .prodotto:hover .cartellino{transform:rotate(0deg)}
-.stato{
-  font-family:var(--dati);
-  font-size:11px;
-  letter-spacing:.06em;
-  text-transform:uppercase;
-  display:flex;align-items:center;gap:6px;
-  padding-bottom:6px;
-}
-.stato::before{
-  content:"";width:7px;height:7px;border-radius:50%;
-  background:var(--verde);
-}
+.stato{font-family:var(--dati);font-size:11px;letter-spacing:.06em;text-transform:uppercase;display:flex;align-items:center;gap:6px;padding-bottom:6px}
+.stato::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--verde)}
 .prodotto.esaurito{background:#F1EEE7}
-.prodotto.esaurito .nome-prodotto,
-.prodotto.esaurito .cartellino{opacity:.5}
+.prodotto.esaurito .nome-prodotto,.prodotto.esaurito .cartellino{opacity:.5}
 .prodotto.esaurito .stato{color:var(--rosso)}
 .prodotto.esaurito .stato::before{background:var(--rosso)}
 
-.vuoto{
-  grid-column:1/-1;
-  background:var(--scheda);
-  padding:48px 20px;
-  text-align:center;
-  font-family:var(--dati);
-  font-size:13px;
-  color:var(--inchiostro-70);
+/* comandi quantità sulla scheda */
+.comandi{margin-top:12px}
+.aggiungi{
+  width:100%;padding:11px;cursor:pointer;
+  font-family:var(--testo);font-weight:700;font-size:14px;
+  border:1px solid var(--inchiostro);background:transparent;color:var(--inchiostro);
 }
+.aggiungi:hover{background:var(--inchiostro);color:var(--scheda)}
+.aggiungi[disabled]{opacity:.35;cursor:not-allowed;border-style:dashed}
+.aggiungi[disabled]:hover{background:transparent;color:var(--inchiostro)}
+.passo-qta{display:grid;grid-template-columns:44px 1fr 44px;align-items:stretch;border:1px solid var(--inchiostro)}
+.passo-qta button{
+  cursor:pointer;border:0;background:var(--inchiostro);color:var(--scheda);
+  font-family:var(--dati);font-size:18px;line-height:1;padding:10px 0;
+}
+.passo-qta button:hover{background:var(--rosso)}
+.passo-qta output{
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--dati);font-size:14px;font-weight:500;
+}
+
+.vuoto{grid-column:1/-1;background:var(--scheda);padding:48px 20px;text-align:center;font-family:var(--dati);font-size:13px;color:var(--inchiostro-70)}
 
 /* ---------- COME FUNZIONA ---------- */
-.passi{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
-  gap:28px;
-}
-.passo h3{
-  font-family:var(--display);
-  font-weight:700;
-  text-transform:uppercase;
-  font-size:20px;
-  margin:0 0 8px;
-  padding-top:12px;
-  border-top:2px solid var(--rosso);
-}
+.passi{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px}
+.passo h3{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:20px;margin:0 0 8px;padding-top:12px;border-top:2px solid var(--rosso)}
 .passo p{margin:0;font-size:15px;color:var(--inchiostro-70)}
 
+/* ---------- CARRELLO ---------- */
+.carrello{
+  position:fixed;right:20px;bottom:20px;z-index:40;
+  width:min(370px,calc(100vw - 40px));
+  display:flex;flex-direction:column;
+}
+.scontrino{
+  display:none;
+  background:var(--scheda);
+  border:1px solid var(--inchiostro);
+  border-bottom:0;
+  box-shadow:0 -6px 28px rgba(30,26,23,.18);
+}
+.carrello.aperto .scontrino{display:block;animation:sale .2s ease}
+@keyframes sale{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+.scontrino-testa{
+  display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+  padding:16px 18px 10px;
+}
+.scontrino-testa h2{
+  font-family:var(--display);font-weight:700;text-transform:uppercase;
+  font-size:22px;letter-spacing:.02em;margin:0;
+}
+.svuota{
+  background:none;border:0;cursor:pointer;padding:0;
+  font-family:var(--dati);font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--rosso);border-bottom:1px solid currentColor;
+}
+.voci{
+  list-style:none;margin:0;padding:0 18px;
+  max-height:min(46vh,330px);overflow-y:auto;
+  border-top:1px dashed var(--linea);
+}
+.voce{
+  display:grid;grid-template-columns:1fr auto auto;
+  align-items:center;gap:10px;
+  padding:11px 0;border-bottom:1px dashed var(--linea);
+}
+.voce-nome{font-size:14px;font-weight:500;line-height:1.25}
+.voce-dettaglio{font-family:var(--dati);font-size:11px;color:var(--inchiostro-70)}
+.voce-punti{font-family:var(--dati);font-size:14px;white-space:nowrap}
+.voce-tolgi{
+  background:none;border:1px solid var(--linea);cursor:pointer;
+  width:26px;height:26px;line-height:1;
+  font-family:var(--dati);font-size:14px;color:var(--inchiostro-70);
+}
+.voce-tolgi:hover{border-color:var(--rosso);color:var(--rosso)}
+.carrello-vuoto{padding:26px 18px;font-family:var(--dati);font-size:12px;color:var(--inchiostro-70);text-align:center}
+
+.residuo{
+  padding:12px 18px 16px;
+  font-family:var(--dati);font-size:12px;
+  display:flex;justify-content:space-between;gap:10px;
+  border-top:1px solid var(--linea);
+}
+.residuo.oltre{color:var(--rosso)}
+
+.barra{
+  width:100%;cursor:pointer;
+  display:flex;align-items:center;gap:12px;
+  padding:14px 18px;
+  border:1px solid var(--inchiostro);
+  background:var(--inchiostro);color:var(--carta);
+  font-family:var(--testo);text-align:left;
+  box-shadow:0 6px 22px rgba(30,26,23,.22);
+}
+.barra:hover{background:#2C2521}
+.barra-etichetta{font-weight:700;font-size:14px;margin-right:auto}
+.barra-totale{font-family:var(--dati);font-size:15px}
+.barra-freccia{font-family:var(--dati);font-size:13px;opacity:.7;transition:transform .2s ease}
+.carrello.aperto .barra-freccia{transform:rotate(180deg)}
+
+@media(max-width:520px){
+  .carrello{right:12px;left:12px;bottom:12px;width:auto}
+}
+
 /* ---------- FOOTER ---------- */
-.chiusura{
-  background:var(--inchiostro);
-  color:var(--carta);
-  padding:52px 0 24px;
-  margin-top:24px;
-}
-.colonne{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
-  gap:32px;
-  padding-bottom:36px;
-  border-bottom:1px solid rgba(237,234,227,.2);
-}
-.colonne h4{
-  font-family:var(--dati);
-  font-size:11px;
-  letter-spacing:.16em;
-  text-transform:uppercase;
-  color:rgba(237,234,227,.6);
-  margin:0 0 12px;
-  font-weight:400;
-}
+.chiusura{background:var(--inchiostro);color:var(--carta);padding:52px 0 24px;margin-top:24px}
+.colonne{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:32px;padding-bottom:36px;border-bottom:1px solid rgba(237,234,227,.2)}
+.colonne h4{font-family:var(--dati);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(237,234,227,.6);margin:0 0 12px;font-weight:400}
 .colonne p,.colonne li{font-size:15px;margin:0 0 6px;color:rgba(237,234,227,.9)}
 .colonne ul{list-style:none;padding:0;margin:0}
 .colonne a{text-decoration:none;border-bottom:1px solid rgba(237,234,227,.35)}
 .colonne a:hover{border-bottom-color:var(--carta)}
 .orari{font-family:var(--dati);font-size:14px}
-.coda{
-  display:flex;flex-wrap:wrap;gap:12px;
-  justify-content:space-between;
-  padding-top:20px;
-  font-size:12px;
-  color:rgba(237,234,227,.55);
-}
+.coda{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;padding-top:20px;font-size:12px;color:rgba(237,234,227,.55)}
 
 @media(prefers-reduced-motion:reduce){
   *{transition:none!important;animation:none!important}
@@ -344,7 +251,6 @@ a{color:inherit}
 
 <main>
 
-  <!-- ========== APERTURA ========== -->
   <section class="apertura">
     <div class="contenitore">
       <p class="occhiello">Aggiornato ogni lunedì</p>
@@ -361,21 +267,17 @@ a{color:inherit}
     </div>
   </section>
 
-  <!-- ========== PRODOTTI ========== -->
   <section class="sezione" id="prodotti">
     <div class="contenitore">
       <div class="intestazione-sezione">
         <h2 class="titolo-sezione">Sugli scaffali</h2>
         <span class="conteggio" id="conteggio"></span>
       </div>
-
       <div class="filtri" id="filtri" role="group" aria-label="Filtra per reparto"></div>
-
       <div class="scaffale" id="scaffale"></div>
     </div>
   </section>
 
-  <!-- ========== COME FUNZIONA ========== -->
   <section class="sezione" id="funzionamento" style="border-top:1px solid var(--linea)">
     <div class="contenitore">
       <div class="intestazione-sezione">
@@ -399,6 +301,23 @@ a{color:inherit}
   </section>
 
 </main>
+
+<!-- ========== CARRELLO ========== -->
+<aside class="carrello" id="carrello">
+  <div class="scontrino" id="scontrino">
+    <div class="scontrino-testa">
+      <h2>Il tuo carrello</h2>
+      <button class="svuota" type="button" id="svuota">Svuota</button>
+    </div>
+    <ul class="voci" id="voci"></ul>
+    <div class="residuo" id="residuo"></div>
+  </div>
+  <button class="barra" type="button" id="barra" aria-expanded="false" aria-controls="scontrino">
+    <span class="barra-etichetta" id="barra-etichetta">Carrello vuoto</span>
+    <span class="barra-totale" id="barra-totale" aria-live="polite">0 punti</span>
+    <span class="barra-freccia" aria-hidden="true">▾</span>
+  </button>
+</aside>
 
 <!-- ========== FOOTER ========== -->
 <footer class="chiusura" id="contatti">
@@ -437,63 +356,133 @@ a{color:inherit}
 <script>
 /* =========================================================
    PRODOTTI — modifica solo questo elenco
-   punti: costo in punti · disponibile: true/false
    ========================================================= */
 const PRODOTTI = [
-  { nome:"Pasta di semola",     categoria:"Alimentari",     descrizione:"Formati corti e lunghi, confezione da 500 g.", punti:2,  disponibile:true },
-  { nome:"Passata di pomodoro", categoria:"Alimentari",     descrizione:"Bottiglia da 700 g.",                          punti:2,  disponibile:true },
-  { nome:"Riso",                categoria:"Alimentari",     descrizione:"Confezione da 1 kg.",                          punti:3,  disponibile:true },
-  { nome:"Olio di oliva",       categoria:"Alimentari",     descrizione:"Bottiglia da 1 litro.",                        punti:8,  disponibile:false },
-  { nome:"Tonno in scatola",    categoria:"Alimentari",     descrizione:"Confezione da 3 lattine.",                     punti:4,  disponibile:true },
-  { nome:"Latte a lunga conservazione", categoria:"Alimentari", descrizione:"Confezione da 6 brick da 1 litro.",        punti:5,  disponibile:true },
-  { nome:"Detersivo per piatti",categoria:"Casa e igiene",  descrizione:"Flacone da 1 litro.",                          punti:3,  disponibile:true },
-  { nome:"Sapone per bucato",   categoria:"Casa e igiene",  descrizione:"Fustino da 3 kg.",                             punti:6,  disponibile:true },
-  { nome:"Dentifricio",         categoria:"Casa e igiene",  descrizione:"Tubetto da 75 ml.",                            punti:2,  disponibile:true },
-  { nome:"Pannolini",           categoria:"Prima infanzia", descrizione:"Taglie 3, 4 e 5. Un pacco a settimana.",       punti:7,  disponibile:true },
-  { nome:"Omogeneizzati",       categoria:"Prima infanzia", descrizione:"Confezione da 2 vasetti, frutta o carne.",     punti:2,  disponibile:false },
-  { nome:"Quaderni e penne",    categoria:"Scuola",         descrizione:"Kit base per la scuola primaria.",             punti:4,  disponibile:true }
+  { id:"pasta",     nome:"Pasta di semola",     categoria:"Alimentari",     descrizione:"Formati corti e lunghi, confezione da 500 g.", punti:2, disponibile:true },
+  { id:"passata",   nome:"Passata di pomodoro", categoria:"Alimentari",     descrizione:"Bottiglia da 700 g.",                          punti:2, disponibile:true },
+  { id:"riso",      nome:"Riso",                categoria:"Alimentari",     descrizione:"Confezione da 1 kg.",                          punti:3, disponibile:true },
+  { id:"olio",      nome:"Olio di oliva",       categoria:"Alimentari",     descrizione:"Bottiglia da 1 litro.",                        punti:8, disponibile:false },
+  { id:"tonno",     nome:"Tonno in scatola",    categoria:"Alimentari",     descrizione:"Confezione da 3 lattine.",                     punti:4, disponibile:true },
+  { id:"latte",     nome:"Latte a lunga conservazione", categoria:"Alimentari", descrizione:"Confezione da 6 brick da 1 litro.",        punti:5, disponibile:true },
+  { id:"piatti",    nome:"Detersivo per piatti",categoria:"Casa e igiene",  descrizione:"Flacone da 1 litro.",                          punti:3, disponibile:true },
+  { id:"bucato",    nome:"Sapone per bucato",   categoria:"Casa e igiene",  descrizione:"Fustino da 3 kg.",                             punti:6, disponibile:true },
+  { id:"dentifricio",nome:"Dentifricio",        categoria:"Casa e igiene",  descrizione:"Tubetto da 75 ml.",                            punti:2, disponibile:true },
+  { id:"pannolini", nome:"Pannolini",           categoria:"Prima infanzia", descrizione:"Taglie 3, 4 e 5. Un pacco a settimana.",       punti:7, disponibile:true },
+  { id:"omogenei",  nome:"Omogeneizzati",       categoria:"Prima infanzia", descrizione:"Confezione da 2 vasetti, frutta o carne.",     punti:2, disponibile:false },
+  { id:"quaderni",  nome:"Quaderni e penne",    categoria:"Scuola",         descrizione:"Kit base per la scuola primaria.",             punti:4, disponibile:true }
 ];
 
-const scaffale  = document.getElementById("scaffale");
-const filtri    = document.getElementById("filtri");
-const conteggio = document.getElementById("conteggio");
-const reparti   = ["Tutti", ...new Set(PRODOTTI.map(p => p.categoria))];
+/* Punti disponibili sulla tessera. Metti null per non mostrare il residuo. */
+const BUDGET = 60;
+
+/* ========================================================= */
+
+const carrello = new Map();          // id -> quantità (solo in memoria)
 let repartoAttivo = "Tutti";
 
+const el = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const trova = id => PRODOTTI.find(p => p.id === id);
+const puntiTotali = () => [...carrello].reduce((t,[id,q]) => t + trova(id).punti * q, 0);
+const articoliTotali = () => [...carrello.values()].reduce((t,q) => t + q, 0);
+const plurale = (n,s,p) => `${n} ${n === 1 ? s : p}`;
 
+function cambia(id, delta){
+  const p = trova(id);
+  if(!p || !p.disponibile) return;
+  const q = (carrello.get(id) || 0) + delta;
+  if(q > 0) carrello.set(id, q); else carrello.delete(id);
+  disegnaProdotti();
+  disegnaCarrello();
+}
+
+/* ---------- filtri ---------- */
 function disegnaFiltri(){
-  filtri.innerHTML = reparti.map(r =>
-    `<button class="filtro" type="button" data-reparto="${esc(r)}" aria-pressed="${r===repartoAttivo}">${esc(r)}</button>`
+  const reparti = ["Tutti", ...new Set(PRODOTTI.map(p => p.categoria))];
+  el("filtri").innerHTML = reparti.map(r =>
+    `<button class="filtro" type="button" data-reparto="${esc(r)}" aria-pressed="${r === repartoAttivo}">${esc(r)}</button>`
   ).join("");
 }
 
+/* ---------- scaffale ---------- */
 function disegnaProdotti(){
   const elenco = repartoAttivo === "Tutti"
     ? PRODOTTI
     : PRODOTTI.filter(p => p.categoria === repartoAttivo);
 
-  conteggio.textContent = `${elenco.length} prodotti · ${elenco.filter(p=>p.disponibile).length} disponibili`;
+  el("conteggio").textContent =
+    `${elenco.length} prodotti · ${elenco.filter(p => p.disponibile).length} disponibili`;
 
   if(!elenco.length){
-    scaffale.innerHTML = `<p class="vuoto">Nessun prodotto in questo reparto.</p>`;
+    el("scaffale").innerHTML = `<p class="vuoto">Nessun prodotto in questo reparto.</p>`;
     return;
   }
 
-  scaffale.innerHTML = elenco.map(p => `
-    <article class="prodotto${p.disponibile ? "" : " esaurito"}">
+  el("scaffale").innerHTML = elenco.map(p => {
+    const q = carrello.get(p.id) || 0;
+    const comandi = !p.disponibile
+      ? `<button class="aggiungi" type="button" disabled>Non disponibile</button>`
+      : q === 0
+        ? `<button class="aggiungi" type="button" data-azione="piu" data-id="${p.id}">Aggiungi</button>`
+        : `<div class="passo-qta">
+             <button type="button" data-azione="meno" data-id="${p.id}" aria-label="Togli un ${esc(p.nome)}">−</button>
+             <output aria-label="Quantità di ${esc(p.nome)}">${q} × ${p.punti * q} pt</output>
+             <button type="button" data-azione="piu" data-id="${p.id}" aria-label="Aggiungi un ${esc(p.nome)}">+</button>
+           </div>`;
+
+    return `
+    <article class="prodotto${p.disponibile ? "" : " esaurito"}${q ? " nel-carrello" : ""}">
       <p class="categoria">${esc(p.categoria)}</p>
       <h3 class="nome-prodotto">${esc(p.nome)}</h3>
       <p class="descrizione">${esc(p.descrizione)}</p>
-      <div class="piede-prodotto">
-        <span class="cartellino">${p.punti} ${p.punti === 1 ? "punto" : "punti"}</span>
+      <div class="riga-prezzo">
+        <span class="cartellino">${plurale(p.punti,"punto","punti")}</span>
         <span class="stato">${p.disponibile ? "In magazzino" : "Esaurito"}</span>
       </div>
-    </article>
-  `).join("");
+      <div class="comandi">${comandi}</div>
+    </article>`;
+  }).join("");
 }
 
-filtri.addEventListener("click", e => {
+/* ---------- carrello ---------- */
+function disegnaCarrello(){
+  const articoli = articoliTotali();
+  const punti = puntiTotali();
+
+  el("barra-etichetta").textContent = articoli
+    ? plurale(articoli, "articolo", "articoli")
+    : "Carrello vuoto";
+  el("barra-totale").textContent = plurale(punti, "punto", "punti");
+
+  el("voci").innerHTML = articoli
+    ? [...carrello].map(([id,q]) => {
+        const p = trova(id);
+        return `<li class="voce">
+          <span>
+            <span class="voce-nome">${esc(p.nome)}</span><br>
+            <span class="voce-dettaglio">${q} × ${p.punti} pt</span>
+          </span>
+          <span class="voce-punti">${p.punti * q} pt</span>
+          <button class="voce-tolgi" type="button" data-azione="meno" data-id="${id}" aria-label="Togli un ${esc(p.nome)}">−</button>
+        </li>`;
+      }).join("")
+    : `<li class="carrello-vuoto">Non hai ancora scelto nulla.</li>`;
+
+  const residuo = el("residuo");
+  if(BUDGET === null){
+    residuo.hidden = true;
+  }else{
+    const restano = BUDGET - punti;
+    residuo.hidden = false;
+    residuo.classList.toggle("oltre", restano < 0);
+    residuo.innerHTML = restano < 0
+      ? `<span>Hai superato il budget</span><span>${Math.abs(restano)} pt di troppo</span>`
+      : `<span>Restano sulla tessera</span><span>${restano} di ${BUDGET} pt</span>`;
+  }
+}
+
+/* ---------- eventi ---------- */
+el("filtri").addEventListener("click", e => {
   const b = e.target.closest(".filtro");
   if(!b) return;
   repartoAttivo = b.dataset.reparto;
@@ -501,9 +490,34 @@ filtri.addEventListener("click", e => {
   disegnaProdotti();
 });
 
-document.getElementById("anno").textContent = new Date().getFullYear();
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-azione]");
+  if(!b) return;
+  cambia(b.dataset.id, b.dataset.azione === "piu" ? 1 : -1);
+});
+
+el("barra").addEventListener("click", () => {
+  const aperto = el("carrello").classList.toggle("aperto");
+  el("barra").setAttribute("aria-expanded", aperto);
+});
+
+el("svuota").addEventListener("click", () => {
+  carrello.clear();
+  disegnaProdotti();
+  disegnaCarrello();
+});
+
+document.addEventListener("keydown", e => {
+  if(e.key === "Escape") {
+    el("carrello").classList.remove("aperto");
+    el("barra").setAttribute("aria-expanded", "false");
+  }
+});
+
+el("anno").textContent = new Date().getFullYear();
 disegnaFiltri();
 disegnaProdotti();
+disegnaCarrello();
 </script>
 
 </body>
